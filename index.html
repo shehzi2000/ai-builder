@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#6366f1">
+<meta name="description" content="Build stunning, ATS-optimized resumes powered by AI. Works offline on all devices.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Resume Builder">
+<link rel="manifest" href="data:application/manifest+json,{%22name%22:%22Resume%20Builder%22,%22short_name%22:%22Resume%20AI%22,%22start_url%22:%22./%22,%22display%22:%22standalone%22,%22background_color%22:%22%231e293b%22,%22theme_color%22:%22%236366f1%22,%22scope%22:%22./%22,%22icons%22:[{%22src%22:%22data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20192%20192%27%3E%3Crect%20fill=%27%236366f1%27%20width=%27192%27%20height=%27192%27/%3E%3Ctext%20x=%2750%25%27%20y=%2750%25%27%20font-size=%27100%27%20font-weight=%27bold%27%20fill=%27white%27%20text-anchor=%27middle%27%20dominant-baseline=%27central%27%3E%E2%9C%A6%3C/text%3E%3C/svg%3E%22,%22sizes%22:%22192x192%22,%22type%22:%22image/svg+xml%22,%22purpose%22:%22any%22}]}">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20100%20100%27%3E%3Crect%20fill=%27%236366f1%27%20width=%27100%27%20height=%27100%27/%3E%3Ctext%20x=%2750%25%27%20y=%2750%25%27%20font-size=%2760%27%20font-weight=%27bold%27%20fill=%27white%27%20text-anchor=%27middle%27%20dominant-baseline=%27central%27%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20180%20180%27%3E%3Crect%20fill=%27%236366f1%27%20width=%27180%27%20height=%27180%27/%3E%3Ctext%20x=%2750%25%27%20y=%2750%25%27%20font-size=%2790%27%20font-weight=%27bold%27%20fill=%27white%27%20text-anchor=%27middle%27%20dominant-baseline=%27central%27%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+<title>Resume Builder — Build Your Dream Resume with AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --accent: #6366f1; --accent2: #8b5cf6;
+  --bg: #1e293b; --bg2: #0f172a;
+  --card: rgba(255,255,255,0.05); --card-border: rgba(99,102,241,0.3);
+  --text: #f1f5f9; --text2: #94a3b8;
+  --glass: rgba(15,23,42,0.8);
+  --gradient: linear-gradient(135deg,#6366f1,#8b5cf6);
+  --radius: 16px;
+}
+.theme-emerald{--accent:#10b981;--accent2:#34d399;--bg:#022c22;--bg2:#011a15;--card-border:rgba(16,185,129,0.3);--glass:rgba(2,44,34,0.8);--gradient:linear-gradient(135deg,#10b981,#34d399);}
+.theme-purple{--accent:#a855f7;--accent2:#c084fc;--bg:#1e0536;--bg2:#0d0220;--card-border:rgba(168,85,247,0.3);--glass:rgba(30,5,54,0.8);--gradient:linear-gradient(135deg,#a855f7,#c084fc);}
+.theme-crimson{--accent:#ef4444;--accent2:#f87171;--bg:#1c0505;--bg2:#0d0202;--card-border:rgba(239,68,68,0.3);--glass:rgba(28,5,5,0.8);--gradient:linear-gradient(135deg,#ef4444,#f87171);}
+.theme-golden{--accent:#f59e0b;--accent2:#fbbf24;--bg:#1c0a00;--bg2:#0d0500;--card-border:rgba(245,158,11,0.3);--glass:rgba(28,10,0,0.8);--gradient:linear-gradient(135deg,#f59e0b,#fbbf24);}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;transition:background 0.4s;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--glass);backdrop-filter:blur(20px);border-bottom:1px solid var(--card-border);padding:0 2rem;height:68px;display:flex;align-items:center;justify-content:space-between;}
+.logo{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;font-weight:700;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:flex;align-items:center;gap:8px;}
+.logo-icon{width:34px;height:34px;background:var(--gradient);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;-webkit-text-fill-color:white;box-shadow:0 0 18px var(--accent);}
+.nav-links{display:flex;gap:1.8rem;list-style:none;}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:0.88rem;font-weight:500;transition:color 0.2s;}
+.nav-links a:hover{color:var(--accent);}
+.theme-switcher{display:flex;gap:7px;align-items:center;}
+.theme-btn{width:20px;height:20px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:transform 0.2s,border-color 0.2s;}
+.theme-btn:hover,.theme-btn.active{transform:scale(1.35);border-color:white;}
+.t1{background:#6366f1;}.t2{background:#10b981;}.t3{background:#a855f7;}.t4{background:#ef4444;}.t5{background:#f59e0b;}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding-top:68px;}
+#particle-canvas{position:absolute;inset:0;z-index:0;}
+.hero-content{position:relative;z-index:2;text-align:center;max-width:780px;padding:2rem;}
+.hero-badge{display:inline-block;background:rgba(99,102,241,0.15);border:1px solid var(--card-border);color:var(--accent);padding:5px 14px;border-radius:100px;font-size:0.78rem;font-weight:600;margin-bottom:1.4rem;letter-spacing:1px;}
+.hero-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(2.4rem,5.5vw,4.2rem);font-weight:800;line-height:1.1;margin-bottom:0.9rem;}
+.gradient-text{background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.typing-wrapper{font-size:1.1rem;color:var(--text2);margin-bottom:0.9rem;}
+.typing-text{color:var(--accent);font-weight:600;}
+.hero-sub{font-size:1.05rem;color:var(--text2);margin-bottom:2.2rem;}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.btn-primary{background:var(--gradient);color:white;border:none;padding:13px 30px;border-radius:100px;font-size:0.95rem;font-weight:600;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;box-shadow:0 0 28px rgba(99,102,241,0.4);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 45px rgba(99,102,241,0.6);}
+.btn-secondary{background:transparent;color:var(--text);border:1px solid var(--card-border);padding:13px 30px;border-radius:100px;font-size:0.95rem;font-weight:600;cursor:pointer;transition:all 0.2s;}
+.btn-secondary:hover{background:var(--card);border-color:var(--accent);}
+.hero-3d{position:absolute;right:5%;top:50%;transform:translateY(-50%);perspective:1000px;z-index:1;}
+.floating-card{width:210px;background:rgba(255,255,255,0.08);backdrop-filter:blur(10px);border:1px solid var(--card-border);border-radius:14px;padding:18px;transform-style:preserve-3d;animation:float 4s ease-in-out infinite;box-shadow:0 20px 55px rgba(0,0,0,0.4);}
+@keyframes float{0%,100%{transform:rotateX(5deg) rotateY(-10deg) translateY(0);}50%{transform:rotateX(-5deg) rotateY(10deg) translateY(-18px);}}
+.fc-header{display:flex;align-items:center;gap:9px;margin-bottom:11px;}
+.fc-avatar{width:38px;height:38px;border-radius:50%;background:var(--gradient);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:white;overflow:hidden;flex-shrink:0;}
+.fc-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+.fc-name{font-size:0.82rem;font-weight:700;}
+.fc-role{font-size:0.68rem;color:var(--text2);}
+.fc-line{height:3px;border-radius:2px;background:rgba(255,255,255,0.1);margin:5px 0;}
+.fc-line.accent{background:var(--gradient);width:60%;}
+.fc-skill{display:inline-block;background:rgba(99,102,241,0.2);border-radius:4px;padding:2px 7px;font-size:0.62rem;color:var(--accent);margin:2px;}
+
+section{padding:5rem 2rem;}
+.section-label{text-align:center;color:var(--accent);font-size:0.82rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:0.5rem;}
+.section-title{text-align:center;font-family:'Space Grotesk',sans-serif;font-size:clamp(1.7rem,4vw,2.6rem);font-weight:700;margin-bottom:0.9rem;}
+.section-sub{text-align:center;color:var(--text2);max-width:580px;margin:0 auto 2.8rem;}
+
+/* BUILDER */
+#builder{background:var(--bg2);}
+.builder-layout{display:grid;grid-template-columns:1fr 1fr;gap:2rem;max-width:1400px;margin:0 auto;}
+@media(max-width:1000px){.builder-layout{grid-template-columns:1fr;gap:1rem;}}
+@media(max-width:600px){.builder-layout{gap:0.8rem;}.form-panel{padding:1rem;}.prev-panel{padding:1rem;}section{padding:3rem 1rem;}nav{padding:0 1rem;height:56px;}.hero{padding:20px 16px 16px;}.float-card{display:none;}.hero-title{font-size:clamp(1.8rem,4vw,3rem);}.hero-btns{flex-direction:column;}.btn-p,.btn-s{width:100%;}.templates-grid,.feat-grid,.stats-grid{grid-template-columns:1fr;}.tpl-grid,.testi-cards{grid-template-columns:1fr;}.footer-grid{grid-template-columns:1fr;}.footer{padding:12px;}}
+.form-panel{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:1.8rem;backdrop-filter:blur(10px);}
+.progress-bar-wrap{margin-bottom:1.4rem;}
+.progress-info{display:flex;justify-content:space-between;font-size:0.78rem;color:var(--text2);margin-bottom:5px;}
+.progress-track{height:5px;background:rgba(255,255,255,0.08);border-radius:3px;overflow:hidden;}
+.progress-fill{height:100%;background:var(--gradient);border-radius:3px;transition:width 0.5s;}
+.step-tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:1.4rem;}
+.step-tab{padding:5px 11px;border-radius:7px;font-size:0.72rem;font-weight:600;cursor:pointer;border:1px solid var(--card-border);background:transparent;color:var(--text2);transition:all 0.2s;}
+.step-tab.active{background:var(--gradient);color:white;border-color:transparent;}
+.step-tab.done{border-color:var(--accent);color:var(--accent);}
+.step-content{display:none;}
+.step-content.active{display:block;}
+.form-group{margin-bottom:0.9rem;}
+label{display:block;font-size:0.8rem;font-weight:600;color:var(--text2);margin-bottom:5px;}
+input,textarea,select{width:100%;background:rgba(255,255,255,0.07);border:1px solid var(--card-border);border-radius:9px;padding:9px 13px;color:var(--text);font-size:0.88rem;font-family:'Inter',sans-serif;transition:border-color 0.2s;outline:none;}
+input:focus,textarea:focus,select:focus{border-color:var(--accent);}
+textarea{resize:vertical;min-height:75px;}
+select option{background:#1e293b;color:white;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:0.9rem;}
+@media(max-width:600px){.form-row{grid-template-columns:1fr;}}
+.ai-btn{background:linear-gradient(135deg,rgba(99,102,241,0.18),rgba(139,92,246,0.18));border:1px solid var(--accent);color:var(--accent);padding:7px 14px;border-radius:8px;font-size:0.78rem;font-weight:600;cursor:pointer;transition:all 0.2s;display:inline-flex;align-items:center;gap:5px;}
+.ai-btn:hover{background:var(--gradient);color:white;border-color:transparent;}
+.add-btn{background:rgba(255,255,255,0.04);border:1px dashed var(--card-border);color:var(--text2);padding:8px 14px;border-radius:8px;font-size:0.83rem;cursor:pointer;width:100%;margin-top:7px;transition:all 0.2s;}
+.add-btn:hover{border-color:var(--accent);color:var(--accent);}
+.remove-btn{background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);color:#ef4444;padding:4px 9px;border-radius:6px;font-size:0.72rem;cursor:pointer;}
+.entry-card{background:rgba(255,255,255,0.04);border:1px solid var(--card-border);border-radius:11px;padding:0.9rem;margin-bottom:0.9rem;}
+.entry-card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.7rem;}
+.skills-container{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:0.9rem;}
+.skill-tag{background:rgba(99,102,241,0.15);border:1px solid var(--card-border);color:var(--accent);padding:4px 11px;border-radius:100px;font-size:0.78rem;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:4px;}
+.skill-tag:hover{background:rgba(239,68,68,0.15);border-color:rgba(239,68,68,0.4);color:#ef4444;}
+.skill-input-row{display:flex;gap:7px;}
+.skill-input-row input{flex:1;}
+.step-nav{display:flex;justify-content:space-between;margin-top:1.4rem;}
+.btn-nav{padding:9px 22px;border-radius:9px;font-size:0.88rem;font-weight:600;cursor:pointer;transition:all 0.2s;}
+.btn-prev{background:rgba(255,255,255,0.07);border:1px solid var(--card-border);color:var(--text);}
+.btn-next{background:var(--gradient);border:none;color:white;box-shadow:0 0 18px rgba(99,102,241,0.4);}
+
+/* PHOTO UPLOAD - FIXED */
+.photo-upload{display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem;padding:1rem;background:rgba(255,255,255,0.04);border:1px solid var(--card-border);border-radius:12px;}
+.photo-preview{width:72px;height:72px;border-radius:50%;background:var(--gradient);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:white;overflow:hidden;flex-shrink:0;border:3px solid var(--card-border);}
+.photo-preview img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+.photo-upload-info{flex:1;}
+.photo-upload-info p{font-size:0.8rem;color:var(--text2);margin-bottom:6px;}
+.upload-btn{background:var(--gradient);border:none;color:white;padding:7px 14px;border-radius:8px;font-size:0.8rem;font-weight:600;cursor:pointer;transition:transform 0.2s;}
+.upload-btn:hover{transform:scale(1.03);}
+#photo-input{display:none;}
+
+/* PREVIEW PANEL */
+.preview-panel{position:sticky;top:85px;height:calc(100vh - 105px);overflow-y:auto;}
+@media(max-width:900px){.preview-panel{position:static;height:auto;margin-top:1rem;}}
+.preview-header{display:flex;gap:7px;margin-bottom:1rem;flex-wrap:wrap;align-items:center;}
+.preview-action-btn{background:rgba(255,255,255,0.07);border:1px solid var(--card-border);color:var(--text);padding:7px 13px;border-radius:8px;font-size:0.78rem;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:5px;}
+.preview-action-btn:hover{background:var(--gradient);border-color:transparent;color:white;}
+.color-picker-wrap{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.07);border:1px solid var(--card-border);border-radius:8px;padding:5px 10px;}
+.color-picker-wrap label{font-size:0.75rem;color:var(--text2);margin:0;white-space:nowrap;}
+#resume-bg-picker{width:28px;height:22px;border:none;border-radius:4px;cursor:pointer;padding:0;background:none;}
+.resume-bg-presets{display:flex;gap:4px;}
+.bg-preset{width:18px;height:18px;border-radius:4px;cursor:pointer;border:2px solid transparent;transition:transform 0.2s;}
+.bg-preset:hover{transform:scale(1.2);}
+.bg-preset.active{border-color:var(--accent);}
+
+/* ═══════════════════════════════════
+   PROFESSIONAL RESUME PREVIEW
+   ═══════════════════════════════════ */
+#resume-preview{border-radius:12px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.5);transition:background 0.3s;}
+.resume-doc{font-family:'Inter',sans-serif;font-size:9.5pt;line-height:1.5;color:#1e293b;background:white;min-height:500px;}
+
+/* Sidebar layout */
+.resume-sidebar-layout{display:grid;grid-template-columns:200px 1fr;min-height:500px;}
+.resume-sidebar{padding:24px 18px;display:flex;flex-direction:column;gap:16px;}
+.resume-main{padding:24px 22px;border-left:1px solid #e2e8f0;}
+
+/* Photo in resume */
+.rp-photo-wrap{display:flex;justify-content:center;margin-bottom:4px;}
+.rp-photo{width:80px;height:80px;border-radius:50%;overflow:hidden;border:3px solid white;box-shadow:0 4px 15px rgba(0,0,0,0.2);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:white;}
+.rp-photo img{width:100%;height:100%;object-fit:cover;}
+
+/* Sidebar sections */
+.rp-sidebar-name{text-align:center;}
+.rp-sidebar-name h1{font-size:13pt;font-weight:800;line-height:1.2;color:white;margin-bottom:2px;}
+.rp-sidebar-name p{font-size:8.5pt;color:rgba(255,255,255,0.8);font-weight:500;}
+.rp-sidebar-section{margin-bottom:2px;}
+.rp-sidebar-title{font-size:7pt;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,0.6);margin-bottom:7px;padding-bottom:4px;border-bottom:1px solid rgba(255,255,255,0.2);}
+.rp-contact-item{display:flex;align-items:center;gap:7px;margin-bottom:5px;font-size:7.5pt;color:rgba(255,255,255,0.85);}
+.rp-contact-icon{width:18px;height:18px;border-radius:4px;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;font-size:9px;flex-shrink:0;}
+.rp-sidebar-skill{display:block;margin-bottom:5px;}
+.rp-skill-name{font-size:7.5pt;color:rgba(255,255,255,0.85);margin-bottom:2px;}
+.rp-skill-bar{height:3px;background:rgba(255,255,255,0.2);border-radius:2px;overflow:hidden;}
+.rp-skill-fill{height:100%;background:rgba(255,255,255,0.7);border-radius:2px;}
+.rp-lang-item{font-size:7.5pt;color:rgba(255,255,255,0.85);display:flex;justify-content:space-between;margin-bottom:4px;}
+.rp-lang-level{font-size:6.5pt;color:rgba(255,255,255,0.5);}
+
+/* Main sections */
+.rp-main-header{margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid #e2e8f0;}
+.rp-main-name{font-family:'Space Grotesk',sans-serif;font-size:18pt;font-weight:800;line-height:1.1;color:#0f172a;}
+.rp-main-title{font-size:10pt;font-weight:600;margin-top:2px;}
+.rp-main-section{margin-bottom:14px;}
+.rp-main-section-title{font-size:7.5pt;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:#64748b;margin-bottom:8px;padding-bottom:4px;display:flex;align-items:center;gap:6px;}
+.rp-main-section-title::after{content:'';flex:1;height:1px;background:#e2e8f0;}
+.rp-summary-text{font-size:8.5pt;color:#374151;line-height:1.65;}
+.rp-exp-item{margin-bottom:10px;}
+.rp-exp-header{display:flex;justify-content:space-between;align-items:flex-start;}
+.rp-exp-role{font-size:9pt;font-weight:700;color:#0f172a;}
+.rp-exp-date{font-size:7.5pt;color:#64748b;white-space:nowrap;margin-left:8px;}
+.rp-exp-company{font-size:8pt;color:#6366f1;font-weight:600;margin-bottom:3px;}
+.rp-exp-desc{font-size:8pt;color:#374151;line-height:1.55;}
+.rp-edu-item{margin-bottom:8px;}
+.rp-edu-degree{font-size:9pt;font-weight:700;color:#0f172a;}
+.rp-edu-inst{font-size:8pt;color:#6366f1;font-weight:500;}
+.rp-edu-meta{font-size:7.5pt;color:#64748b;}
+.rp-skills-wrap{display:flex;flex-wrap:wrap;gap:5px;}
+.rp-skill-tag{background:#f1f5f9;border:1px solid #e2e8f0;color:#374151;padding:3px 9px;border-radius:100px;font-size:7.5pt;font-weight:500;}
+.rp-proj-item{margin-bottom:9px;}
+.rp-proj-name{font-size:9pt;font-weight:700;color:#0f172a;display:flex;align-items:center;gap:6px;}
+.rp-proj-tech{font-size:7pt;color:#6366f1;background:#ede9fe;padding:2px 7px;border-radius:4px;font-weight:600;}
+.rp-proj-desc{font-size:8pt;color:#374151;line-height:1.55;margin-top:2px;}
+.rp-cert-item{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;padding:5px 8px;background:#f8fafc;border-radius:5px;border-left:2px solid #6366f1;}
+.rp-cert-name{font-size:8pt;font-weight:600;color:#0f172a;}
+.rp-cert-meta{font-size:7pt;color:#64748b;}
+.no-preview{display:flex;flex-direction:column;align-items:center;justify-content:center;height:300px;color:var(--text2);background:rgba(255,255,255,0.03);border-radius:12px;}
+
+/* TEMPLATES */
+#templates{background:var(--bg);}
+.templates-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.4rem;max-width:1200px;margin:0 auto;}
+.template-card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:all 0.3s;transform-style:preserve-3d;}
+.template-card:hover{transform:translateY(-7px) rotateX(3deg);box-shadow:0 28px 55px rgba(0,0,0,0.4);}
+.template-card.selected{border-color:var(--accent);box-shadow:0 0 28px rgba(99,102,241,0.4);}
+.template-thumb{height:150px;position:relative;overflow:hidden;}
+.t-thumb-1{background:linear-gradient(135deg,#0f172a,#1e293b);}
+.t-thumb-2{background:linear-gradient(135deg,#f8fafc,#e2e8f0);}
+.t-thumb-3{background:linear-gradient(135deg,#020617,#0f172a);}
+.t-thumb-4{background:linear-gradient(135deg,#1c1917,#292524);}
+.t-thumb-5{background:linear-gradient(135deg,#450a0a,#7f1d1d);}
+.t-thumb-6{background:linear-gradient(135deg,#f0fdf4,#dcfce7);}
+.thumb-lines{position:absolute;inset:14px;}
+.thumb-line{height:4px;border-radius:2px;margin-bottom:5px;background:rgba(255,255,255,0.12);}
+.thumb-line.accent{background:rgba(99,102,241,0.85);width:60%;}
+.thumb-line.short{width:40%;}
+.t-thumb-2 .thumb-line,.t-thumb-6 .thumb-line{background:rgba(0,0,0,0.08);}
+.t-thumb-2 .thumb-line.accent,.t-thumb-6 .thumb-line.accent{background:rgba(99,102,241,0.55);}
+.template-info{padding:0.9rem;}
+.template-name{font-weight:700;font-size:0.92rem;margin-bottom:0.5rem;}
+.template-btns{display:flex;gap:5px;}
+.tpl-btn{flex:1;padding:6px;border-radius:7px;font-size:0.76rem;font-weight:600;cursor:pointer;transition:all 0.2s;text-align:center;}
+.tpl-select{background:var(--gradient);border:none;color:white;}
+.tpl-preview{background:transparent;border:1px solid var(--card-border);color:var(--text2);}
+.tpl-preview:hover{border-color:var(--accent);color:var(--accent);}
+
+/* FEATURES */
+#features{background:var(--bg2);}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.4rem;max-width:1200px;margin:0 auto;}
+.feature-card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:1.4rem;transition:transform 0.3s;transform-style:preserve-3d;cursor:default;}
+.feature-card:hover{transform:translateY(-5px) rotateX(5deg) rotateY(-3deg);box-shadow:0 18px 38px rgba(0,0,0,0.3);}
+.feature-icon{width:48px;height:48px;border-radius:13px;background:rgba(99,102,241,0.14);border:1px solid var(--card-border);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:0.9rem;}
+.feature-title{font-weight:700;margin-bottom:0.45rem;}
+.feature-desc{color:var(--text2);font-size:0.86rem;line-height:1.6;}
+.ats-btn{display:inline-flex;align-items:center;gap:5px;margin-top:0.9rem;background:var(--gradient);border:none;color:white;padding:7px 14px;border-radius:8px;font-size:0.8rem;font-weight:600;cursor:pointer;transition:transform 0.2s;}
+.ats-btn:hover{transform:scale(1.04);}
+.ats-result{margin-top:10px;display:none;}
+.ats-score-ring{text-align:center;margin:7px 0;}
+.ats-score-num{font-size:2rem;font-weight:800;}
+.ats-score-bar{height:7px;border-radius:4px;background:rgba(255,255,255,0.09);overflow:hidden;margin-top:5px;}
+.ats-score-fill{height:100%;border-radius:4px;transition:width 1s;}
+.ats-details{font-size:0.78rem;color:var(--text2);margin-top:7px;}
+.ats-item{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid rgba(255,255,255,0.04);}
+
+/* STATS */
+#stats{background:var(--bg);padding:4rem 2rem;}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1.4rem;max-width:880px;margin:0 auto;}
+.stat-card{text-align:center;background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:1.8rem 1rem;}
+.stat-num{font-family:'Space Grotesk',sans-serif;font-size:2.4rem;font-weight:800;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.stat-label{color:var(--text2);font-size:0.83rem;margin-top:3px;}
+
+/* TESTIMONIALS */
+#testimonials{background:var(--bg2);}
+.testimonials-wrap{max-width:860px;margin:0 auto;position:relative;overflow:hidden;}
+.testimonials-slider{display:flex;transition:transform 0.5s ease;}
+.testimonial-card{min-width:100%;background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:1.8rem;}
+.testi-avatar{width:48px;height:48px;border-radius:50%;background:var(--gradient);display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;color:white;}
+.testi-info{display:flex;align-items:center;gap:11px;margin-bottom:0.9rem;}
+.testi-name{font-weight:700;}
+.testi-role{color:var(--text2);font-size:0.8rem;}
+.testi-stars{color:#f59e0b;font-size:1.05rem;margin-bottom:0.7rem;}
+.testi-quote{color:var(--text2);font-size:0.9rem;line-height:1.7;font-style:italic;}
+.testi-dots{display:flex;justify-content:center;gap:7px;margin-top:1.4rem;}
+.testi-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.18);cursor:pointer;transition:all 0.2s;}
+.testi-dot.active{background:var(--accent);width:22px;border-radius:4px;}
+
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid var(--card-border);padding:3.5rem 2rem 1.8rem;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:2rem;max-width:1200px;margin:0 auto 2.5rem;}
+@media(max-width:768px){.footer-grid{grid-template-columns:1fr 1fr;}.hero-3d{display:none;}}
+@media(max-width:480px){.footer-grid{grid-template-columns:1fr;}}
+.footer-brand .logo{font-size:1.25rem;margin-bottom:0.7rem;display:inline-block;}
+.footer-tagline{color:var(--text2);font-size:0.86rem;line-height:1.6;}
+.footer-col h4{font-weight:700;margin-bottom:0.9rem;font-size:0.92rem;}
+.footer-links{list-style:none;}
+.footer-links li{margin-bottom:0.45rem;}
+.footer-links a{color:var(--text2);text-decoration:none;font-size:0.86rem;transition:color 0.2s;}
+.footer-links a:hover{color:var(--accent);}
+.contact-item{display:flex;align-items:center;gap:9px;color:var(--text2);font-size:0.86rem;margin-bottom:0.7rem;text-decoration:none;transition:color 0.2s;}
+.contact-item:hover{color:var(--accent);}
+.contact-icon{width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,0.07);border:1px solid var(--card-border);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.whatsapp-btn{display:inline-flex;align-items:center;gap:7px;background:#25d366;color:white;border:none;padding:9px 18px;border-radius:100px;font-size:0.86rem;font-weight:700;cursor:pointer;margin-top:0.5rem;text-decoration:none;transition:transform 0.2s,box-shadow 0.2s;}
+.whatsapp-btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(37,211,102,0.4);}
+.footer-bottom{border-top:1px solid var(--card-border);padding-top:1.4rem;max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.9rem;}
+.footer-bottom p{color:var(--text2);font-size:0.8rem;}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:9999;display:none;align-items:center;justify-content:center;padding:2rem;}
+.modal-overlay.open{display:flex;}
+.modal-box{background:#1e293b;border:1px solid var(--card-border);border-radius:18px;padding:1.8rem;max-width:680px;width:100%;max-height:90vh;overflow-y:auto;}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.4rem;}
+.modal-close{background:rgba(255,255,255,0.09);border:none;color:var(--text);width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:17px;display:flex;align-items:center;justify-content:center;}
+
+/* TOAST */
+.toast-container{position:fixed;bottom:2rem;right:2rem;z-index:99999;display:flex;flex-direction:column;gap:7px;}
+.toast{background:#1e293b;border:1px solid var(--card-border);border-radius:11px;padding:11px 18px;font-size:0.86rem;display:flex;align-items:center;gap:9px;animation:slideIn 0.3s ease;box-shadow:0 9px 28px rgba(0,0,0,0.4);}
+.toast.success{border-left:3px solid #10b981;}
+.toast.error{border-left:3px solid #ef4444;}
+.toast.info{border-left:3px solid var(--accent);}
+@keyframes slideIn{from{transform:translateX(100px);opacity:0;}to{transform:translateX(0);opacity:1;}}
+@keyframes slideOut{to{transform:translateX(120px);opacity:0;}}
+.spinner{display:inline-block;width:13px;height:13px;border:2px solid rgba(255,255,255,0.25);border-top-color:white;border-radius:50%;animation:spin 0.7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.lang-entry{display:grid;grid-template-columns:1fr 1fr auto;gap:7px;align-items:center;margin-bottom:7px;}
+
+@media print{
+  @page{margin:0;size:A4;}
+  html,body{margin:0;padding:0;background:white!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  body>*{display:none!important;}
+  #print-frame{display:block!important;position:fixed;inset:0;width:100vw;height:100vh;z-index:99999;}
+}
+#print-frame{display:none;}
+@media(max-width:600px){
+  button,input,textarea,select{min-height:44px;font-size:16px;padding:10px 12px;}
+  .theme-btn{width:24px;height:24px;}
+  .fc-avatar,.photo-preview{width:48px;height:48px;}
+  nav{height:auto;flex-wrap:wrap;gap:8px;}
+  .nav-links{gap:10px;font-size:9px;}
+  .api-btn{padding:8px 12px;font-size:8px;}
+  section{padding:2.5rem 1rem;}
+}
+@media(max-width:400px){
+  .hero-title{font-size:clamp(1.6rem,3vw,2.2rem);}
+  .hero-btns{gap:8px;}
+  .step-tabs{gap:4px;}
+  .step-tab{padding:4px 6px;font-size:6px;}
+  .tpl-nm{font-size:9px;}
+  .feat-title{font-size:11px;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><div class="logo-icon">✦</div>Resume Builder</div>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#builder">Builder</a></li>
+    <li><a href="#templates">Templates</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <button id="api-key-btn" onclick="openApiModal()" style="background:rgba(99,102,241,0.15);border:1px solid var(--card-border);color:var(--accent);padding:6px 13px;border-radius:8px;font-size:0.78rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:5px;" title="Set your Anthropic API key">
+      <span id="api-key-status">🔑 Set API Key</span>
+    </button>
+    <div class="theme-switcher">
+      <button class="theme-btn t1 active" onclick="setTheme('')" title="Midnight Blue"></button>
+      <button class="theme-btn t2" onclick="setTheme('theme-emerald')" title="Emerald Dark"></button>
+      <button class="theme-btn t3" onclick="setTheme('theme-purple')" title="Royal Purple"></button>
+      <button class="theme-btn t4" onclick="setTheme('theme-crimson')" title="Crimson Fire"></button>
+      <button class="theme-btn t5" onclick="setTheme('theme-golden')" title="Golden Luxe"></button>
+    </div>
+  </div>
+</nav>
+
+<!-- API KEY MODAL -->
+<div class="modal-overlay" id="api-modal">
+  <div class="modal-box" style="max-width:480px;">
+    <div class="modal-header">
+      <h3>🔑 Anthropic API Key</h3>
+      <button class="modal-close" onclick="closeApiModal()">&#x2715;</button>
+    </div>
+    <p style="color:var(--text2);font-size:0.85rem;margin-bottom:1rem;line-height:1.6;">Enter your Anthropic API key to enable all AI features: Generate Summary, Improve Experience, Suggest Skills, and Enhance Projects.<br><br>Your key is saved only in your browser localStorage and sent directly to Anthropic — never anywhere else.</p>
+    <div style="display:flex;gap:8px;margin-bottom:1rem;">
+      <input type="password" id="api-key-input" placeholder="sk-ant-api03-..." style="flex:1;font-family:monospace;font-size:0.82rem;" oninput="updateApiKeyBtn()">
+      <button onclick="toggleApiVis()" style="background:rgba(255,255,255,0.07);border:1px solid var(--card-border);color:var(--text2);padding:8px 12px;border-radius:9px;cursor:pointer;font-size:0.85rem;">&#x1F441;</button>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button onclick="saveApiKey()" style="flex:1;background:var(--gradient);border:none;color:white;padding:10px;border-radius:9px;font-size:0.88rem;font-weight:600;cursor:pointer;">Save Key</button>
+      <button onclick="clearApiKey()" style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);color:#ef4444;padding:10px 16px;border-radius:9px;font-size:0.88rem;font-weight:600;cursor:pointer;">Clear</button>
+    </div>
+    <p style="margin-top:1rem;font-size:0.75rem;color:var(--text2);">Get your free API key at <a href="https://console.anthropic.com/account/keys" target="_blank" style="color:var(--accent);">console.anthropic.com</a></p>
+  </div>
+</div>
+
+<section id="hero">
+  <canvas id="particle-canvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-badge">✦ AI-POWERED RESUME BUILDER</div>
+    <h1 class="hero-title">Build Your <span class="gradient-text">Dream Resume</span><br>with AI</h1>
+    <div class="typing-wrapper">Perfect for <span class="typing-text" id="typing-el">Software Engineer</span></div>
+    <p class="hero-sub">Smart. Fast. Professional. ATS-Optimized.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('builder').scrollIntoView({behavior:'smooth'})">🚀 Build My Resume</button>
+      <button class="btn-secondary" onclick="document.getElementById('templates').scrollIntoView({behavior:'smooth'})">🎨 See Templates</button>
+    </div>
+  </div>
+  <div class="hero-3d">
+    <div class="floating-card" id="floating-card">
+      <div class="fc-header">
+        <div class="fc-avatar" id="hero-card-photo">SS</div>
+        <div><div class="fc-name">Shahid Saeed</div><div class="fc-role">Software Engineer</div></div>
+      </div>
+      <div class="fc-line accent"></div><div class="fc-line"></div><div class="fc-line short"></div><div class="fc-line"></div><div class="fc-line short"></div>
+      <div style="margin-top:7px;"><span class="fc-skill">React</span><span class="fc-skill">Node.js</span><span class="fc-skill">AI</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="builder">
+  <div class="section-label">✦ BUILD YOUR RESUME</div>
+  <h2 class="section-title">Craft Your Perfect <span class="gradient-text">Resume</span></h2>
+  <p class="section-sub">Fill in each section. AI helps you write better content at every step.</p>
+  <div class="builder-layout">
+    <div class="form-panel">
+      <div class="progress-bar-wrap">
+        <div class="progress-info"><span id="step-label">Step 1 of 8</span><span id="pct-label">12%</span></div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:12%"></div></div>
+      </div>
+      <div class="step-tabs" id="step-tabs"></div>
+
+      <!-- STEP 1 -->
+      <div class="step-content active" id="step-1">
+        <div class="photo-upload">
+          <div class="photo-preview" id="photo-preview">👤</div>
+          <div class="photo-upload-info">
+            <p>Upload your profile photo for a professional look</p>
+            <button class="upload-btn" onclick="document.getElementById('photo-input').click()">📷 Upload Photo</button>
+            <input type="file" id="photo-input" accept="image/*" onchange="handlePhoto(this)">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Full Name</label><input type="text" id="p-name" placeholder="Shahid Saeed" oninput="updatePreview()"></div>
+          <div class="form-group"><label>Job Title</label><input type="text" id="p-title" placeholder="Software Engineer" oninput="updatePreview()"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Email</label><input type="email" id="p-email" placeholder="shahid@example.com" oninput="updatePreview()"></div>
+          <div class="form-group"><label>Phone</label><input type="tel" id="p-phone" placeholder="+92 333 796 0706" oninput="updatePreview()"></div>
+        </div>
+        <div class="form-group"><label>Location</label><input type="text" id="p-location" placeholder="Karachi, Pakistan" oninput="updatePreview()"></div>
+        <div class="form-row">
+          <div class="form-group"><label>LinkedIn URL</label><input type="url" id="p-linkedin" placeholder="linkedin.com/in/shahid" oninput="updatePreview()"></div>
+          <div class="form-group"><label>GitHub URL</label><input type="url" id="p-github" placeholder="github.com/shahid" oninput="updatePreview()"></div>
+        </div>
+        <div class="form-group"><label>Portfolio URL</label><input type="url" id="p-portfolio" placeholder="shahid.dev" oninput="updatePreview()"></div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step-content" id="step-2">
+        <div class="form-group"><label>Professional Summary</label><textarea id="p-summary" rows="5" placeholder="Write a compelling summary about yourself..." oninput="updatePreview()"></textarea></div>
+        <button class="ai-btn" id="ai-summary-btn" onclick="generateSummary()">✨ Generate with AI</button>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step-content" id="step-3">
+        <div id="exp-list"></div>
+        <button class="add-btn" onclick="addExp()">+ Add Experience</button>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="step-content" id="step-4">
+        <div id="edu-list"></div>
+        <button class="add-btn" onclick="addEdu()">+ Add Education</button>
+      </div>
+
+      <!-- STEP 5 -->
+      <div class="step-content" id="step-5">
+        <div class="skills-container" id="skills-container"></div>
+        <div class="skill-input-row">
+          <input type="text" id="skill-input" placeholder="Type a skill and press Enter" onkeydown="addSkillKey(event)">
+          <button class="ai-btn" id="ai-skills-btn" onclick="suggestSkills()">✨ Suggest Skills</button>
+        </div>
+      </div>
+
+      <!-- STEP 6 -->
+      <div class="step-content" id="step-6">
+        <div id="proj-list"></div>
+        <button class="add-btn" onclick="addProj()">+ Add Project</button>
+      </div>
+
+      <!-- STEP 7 -->
+      <div class="step-content" id="step-7">
+        <div id="cert-list"></div>
+        <button class="add-btn" onclick="addCert()">+ Add Certification</button>
+      </div>
+
+      <!-- STEP 8 -->
+      <div class="step-content" id="step-8">
+        <div id="lang-list"></div>
+        <button class="add-btn" onclick="addLang()">+ Add Language</button>
+      </div>
+
+      <div class="step-nav">
+        <button class="btn-nav btn-prev" onclick="prevStep()">← Previous</button>
+        <button class="btn-nav btn-next" onclick="nextStep()">Next →</button>
+      </div>
+    </div>
+
+    <!-- PREVIEW PANEL -->
+    <div class="preview-panel">
+      <div class="preview-header">
+        <button class="preview-action-btn" onclick="downloadPDF()">📄 Download PDF</button>
+        <button class="preview-action-btn" onclick="copyText()">📋 Copy Text</button>
+        <button class="preview-action-btn" onclick="shareLink()">🔗 Share</button>
+        <div class="color-picker-wrap">
+          <label>🎨 BG</label>
+          <input type="color" id="resume-bg-picker" value="#6366f1" oninput="setResumeBg(this.value)">
+          <div class="resume-bg-presets">
+            <div class="bg-preset active" style="background:#6366f1" onclick="setResumeBg('#6366f1')" title="Indigo"></div>
+            <div class="bg-preset" style="background:#0f172a" onclick="setResumeBg('#0f172a')" title="Navy"></div>
+            <div class="bg-preset" style="background:#10b981" onclick="setResumeBg('#10b981')" title="Emerald"></div>
+            <div class="bg-preset" style="background:#ef4444" onclick="setResumeBg('#ef4444')" title="Red"></div>
+            <div class="bg-preset" style="background:#f59e0b" onclick="setResumeBg('#f59e0b')" title="Gold"></div>
+            <div class="bg-preset" style="background:#8b5cf6" onclick="setResumeBg('#8b5cf6')" title="Purple"></div>
+            <div class="bg-preset" style="background:#0ea5e9" onclick="setResumeBg('#0ea5e9')" title="Sky"></div>
+            <div class="bg-preset" style="background:#1e293b" onclick="setResumeBg('#1e293b')" title="Slate"></div>
+          </div>
+        </div>
+      </div>
+      <div id="resume-preview">
+        <div class="no-preview" id="no-preview">
+          <div style="font-size:3rem;margin-bottom:1rem;">📄</div>
+          <p>Start filling in your details<br>to see your resume here</p>
+        </div>
+        <div id="preview-content" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEMPLATES -->
+<section id="templates">
+  <div class="section-label">✦ RESUME TEMPLATES</div>
+  <h2 class="section-title">Choose Your <span class="gradient-text">Style</span></h2>
+  <p class="section-sub">Pick a template that matches your personality and industry.</p>
+  <div class="templates-grid">
+    <div class="template-card selected" id="tpl-0" onclick="selectTemplate(0)"><div class="template-thumb t-thumb-1"><div class="thumb-lines"><div class="thumb-line accent"></div><div class="thumb-line"></div><div class="thumb-line short"></div><div class="thumb-line"></div><div class="thumb-line short"></div></div></div><div class="template-info"><div class="template-name">Executive Pro</div><div class="template-btns"><button class="tpl-btn tpl-select" onclick="selectTemplate(0);event.stopPropagation()">Select</button><button class="tpl-btn tpl-preview" onclick="openPreviewModal(0);event.stopPropagation()">Preview</button></div></div></div>
+    <div class="template-card" id="tpl-1" onclick="selectTemplate(1)"><div class="template-thumb t-thumb-2"><div class="thumb-lines"><div class="thumb-line accent"></div><div class="thumb-line"></div><div class="thumb-line short"></div><div class="thumb-line"></div><div class="thumb-line short"></div></div></div><div class="template-info"><div class="template-name">Creative Minimal</div><div class="template-btns"><button class="tpl-btn tpl-select" onclick="selectTemplate(1);event.stopPropagation()">Select</button><button class="tpl-btn tpl-preview" onclick="openPreviewModal(1);event.stopPropagation()">Preview</button></div></div></div>
+    <div class="template-card" id="tpl-2" onclick="selectTemplate(2)"><div class="template-thumb t-thumb-3"><div class="thumb-lines"><div class="thumb-line accent"></div><div class="thumb-line"></div><div class="thumb-line short"></div><div class="thumb-line"></div><div class="thumb-line short"></div></div></div><div class="template-info"><div class="template-name">Tech Modern</div><div class="template-btns"><button class="tpl-btn tpl-select" onclick="selectTemplate(2);event.stopPropagation()">Select</button><button class="tpl-btn tpl-preview" onclick="openPreviewModal(2);event.stopPropagation()">Preview</button></div></div></div>
+    <div class="template-card" id="tpl-3" onclick="selectTemplate(3)"><div class="template-thumb t-thumb-4"><div class="thumb-lines"><div class="thumb-line accent"></div><div class="thumb-line"></div><div class="thumb-line short"></div><div class="thumb-line"></div><div class="thumb-line short"></div></div></div><div class="template-info"><div class="template-name">Classic Elegant</div><div class="template-btns"><button class="tpl-btn tpl-select" onclick="selectTemplate(3);event.stopPropagation()">Select</button><button class="tpl-btn tpl-preview" onclick="openPreviewModal(3);event.stopPropagation()">Preview</button></div></div></div>
+    <div class="template-card" id="tpl-4" onclick="selectTemplate(4)"><div class="template-thumb t-thumb-5"><div class="thumb-lines"><div class="thumb-line accent"></div><div class="thumb-line"></div><div class="thumb-line short"></div><div class="thumb-line"></div><div class="thumb-line short"></div></div></div><div class="template-info"><div class="template-name">Bold Impact</div><div class="template-btns"><button class="tpl-btn tpl-select" onclick="selectTemplate(4);event.stopPropagation()">Select</button><button class="tpl-btn tpl-preview" onclick="openPreviewModal(4);event.stopPropagation()">Preview</button></div></div></div>
+    <div class="template-card" id="tpl-5" onclick="selectTemplate(5)"><div class="template-thumb t-thumb-6"><div class="thumb-lines"><div class="thumb-line accent"></div><div class="thumb-line"></div><div class="thumb-line short"></div><div class="thumb-line"></div><div class="thumb-line short"></div></div></div><div class="template-info"><div class="template-name">Clean Startup</div><div class="template-btns"><button class="tpl-btn tpl-select" onclick="selectTemplate(5);event.stopPropagation()">Select</button><button class="tpl-btn tpl-preview" onclick="openPreviewModal(5);event.stopPropagation()">Preview</button></div></div></div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-label">✦ FEATURES</div>
+  <h2 class="section-title">Everything You <span class="gradient-text">Need</span></h2>
+  <p class="section-sub">Powerful tools to help you land your dream job faster.</p>
+  <div class="features-grid">
+    <div class="feature-card"><div class="feature-icon">🤖</div><div class="feature-title">AI-Powered Writing</div><div class="feature-desc">Claude AI generates professional summaries, improves work descriptions, and suggests relevant skills instantly.</div></div>
+    <div class="feature-card"><div class="feature-icon">📊</div><div class="feature-title">ATS Score Checker</div><div class="feature-desc">Check how well your resume performs against Applicant Tracking Systems before you apply.</div><button class="ats-btn" id="ats-btn" onclick="runATS()">📊 Check ATS Score</button><div class="ats-result" id="ats-result"></div></div>
+    <div class="feature-card"><div class="feature-icon">🎨</div><div class="feature-title">6 Pro Templates</div><div class="feature-desc">Choose from 6 professionally designed templates tailored for different industries and career stages.</div></div>
+    <div class="feature-card"><div class="feature-icon">📄</div><div class="feature-title">One-Click PDF Download</div><div class="feature-desc">Download your resume as a clean, professional PDF file directly to your device. No watermarks, ever.</div></div>
+    <div class="feature-card"><div class="feature-icon">🌍</div><div class="feature-title">Multi-language Support</div><div class="feature-desc">Add multiple languages with proficiency levels to stand out in global job markets.</div></div>
+    <div class="feature-card"><div class="feature-icon">🔒</div><div class="feature-title">Privacy First</div><div class="feature-desc">Your data is saved locally in your browser. Nothing is stored on our servers without your consent.</div></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-num" id="stat-0">0</div><div class="stat-label">Resumes Created</div></div>
+    <div class="stat-card"><div class="stat-num" id="stat-1">0</div><div class="stat-label">Interview Rate</div></div>
+    <div class="stat-card"><div class="stat-num" id="stat-2">0</div><div class="stat-label">Pro Templates</div></div>
+    <div class="stat-card"><div class="stat-num" id="stat-3">0</div><div class="stat-label">User Rating</div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-label">✦ TESTIMONIALS</div>
+  <h2 class="section-title">Loved by <span class="gradient-text">Thousands</span></h2>
+  <p class="section-sub">Real stories from real job seekers who landed their dream roles.</p>
+  <div class="testimonials-wrap">
+    <div class="testimonials-slider" id="testi-slider">
+      <div class="testimonial-card"><div class="testi-info"><div class="testi-avatar">SK</div><div><div class="testi-name">Sarah Kim</div><div class="testi-role">UX Designer @ Google</div></div></div><div class="testi-stars">★★★★★</div><p class="testi-quote">"Resume Builder helped me land my dream job at Google! The AI-generated summary was spot-on, and the templates are absolutely stunning. I got 3 interview calls within a week."</p></div>
+      <div class="testimonial-card"><div class="testi-info"><div class="testi-avatar">AR</div><div><div class="testi-name">Ahmed Raza</div><div class="testi-role">Backend Engineer @ Meta</div></div></div><div class="testi-stars">★★★★★</div><p class="testi-quote">"The ATS checker feature is a game-changer. My resume score went from 58 to 92 after following the suggestions. Highly recommend this tool to every engineer."</p></div>
+      <div class="testimonial-card"><div class="testi-info"><div class="testi-avatar">PM</div><div><div class="testi-name">Priya Mehta</div><div class="testi-role">Product Manager @ Airbnb</div></div></div><div class="testi-stars">★★★★★</div><p class="testi-quote">"I was struggling to write my work experience section. The AI Improve button completely transformed my bullet points into powerful, results-driven statements."</p></div>
+    </div>
+    <div class="testi-dots" id="testi-dots">
+      <div class="testi-dot active" onclick="goSlide(0)"></div>
+      <div class="testi-dot" onclick="goSlide(1)"></div>
+      <div class="testi-dot" onclick="goSlide(2)"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">✦ Resume Builder</div>
+      <p class="footer-tagline">Build stunning, ATS-optimized resumes powered by AI. Land your dream job faster with the smartest resume builder on the web.</p>
+    </div>
+    <div class="footer-col"><h4>Quick Links</h4><ul class="footer-links"><li><a href="#hero">Home</a></li><li><a href="#builder">Builder</a></li><li><a href="#templates">Templates</a></li><li><a href="#features">Features</a></li></ul></div>
+    <div class="footer-col"><h4>Features</h4><ul class="footer-links"><li><a href="#">AI Writing</a></li><li><a href="#">ATS Checker</a></li><li><a href="#">PDF Download</a></li><li><a href="#">Live Preview</a></li></ul></div>
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <a class="contact-item" href="mailto:m.raaiq.shahid@gmail.com"><div class="contact-icon">📧</div>m.raaiq.shahid@gmail.com</a>
+      <a class="contact-item" href="tel:+923337960706"><div class="contact-icon">📞</div>+92 333 7960706</a>
+      <a class="whatsapp-btn" href="https://wa.me/923337960706" target="_blank" rel="noopener">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.557 4.126 1.526 5.858L.057 23.99l6.306-1.447A11.942 11.942 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.795 9.795 0 01-4.992-1.37l-.358-.214-3.742.858.893-3.63-.233-.374A9.77 9.77 0 012.182 12C2.182 6.58 6.58 2.182 12 2.182S21.818 6.58 21.818 12 17.42 21.818 12 21.818z"/></svg>
+        WhatsApp Us
+      </a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Resume Builder. Built by <strong>M. Raaiq Shahid</strong>. All rights reserved.</p>
+    <p style="color:var(--accent);font-size:0.78rem;">Powered by Claude AI ✦</p>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="preview-modal">
+  <div class="modal-box">
+    <div class="modal-header"><h3 id="modal-title">Resume Preview</h3><button class="modal-close" onclick="closeModal()">✕</button></div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+<div class="toast-container" id="toast-container"></div>
+<div id="print-frame"></div>
+
+<script>
+// ═══════════ STATE ═══════════
+let currentStep=1,totalSteps=8,selectedTemplate=0,currentSlide=0;
+let skills=[],experiences=[],educations=[],projects=[],certifications=[],languages=[];
+let resumeBgColor='#6366f1';
+let profilePhotoData=null;
+const stepNames=['Personal','Summary','Experience','Education','Skills','Projects','Certs','Languages'];
+
+// ═══════════ THEME ═══════════
+function setTheme(cls){
+  document.body.className=cls;
+  document.querySelectorAll('.theme-btn').forEach(b=>b.classList.remove('active'));
+  const idx=['','theme-emerald','theme-purple','theme-crimson','theme-golden'].indexOf(cls);
+  document.querySelectorAll('.theme-btn')[idx].classList.add('active');
+  showToast('Theme changed!','info');
+}
+
+// ═══════════ RESUME BG COLOR ═══════════
+function setResumeBg(color){
+  resumeBgColor=color;
+  document.getElementById('resume-bg-picker').value=color;
+  document.querySelectorAll('.bg-preset').forEach(p=>{
+    p.classList.toggle('active',p.style.background===color||p.title&&color.toLowerCase().includes(p.style.background.toLowerCase()));
+  });
+  updatePreview();
+}
+
+// ═══════════ PARTICLES ═══════════
+(function(){
+  const canvas=document.getElementById('particle-canvas');
+  const ctx=canvas.getContext('2d');
+  let pts=[];
+  function resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;}
+  resize();window.addEventListener('resize',resize);
+  for(let i=0;i<75;i++) pts.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,vx:(Math.random()-.5)*.45,vy:(Math.random()-.5)*.45,r:Math.random()*2+1});
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>canvas.width)p.vx*=-1;if(p.y<0||p.y>canvas.height)p.vy*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(99,102,241,0.45)';ctx.fill();});
+    pts.forEach((p,i)=>{for(let j=i+1;j<pts.length;j++){const d=Math.hypot(p.x-pts[j].x,p.y-pts[j].y);if(d<95){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(pts[j].x,pts[j].y);ctx.strokeStyle=`rgba(99,102,241,${0.13*(1-d/95)})`;ctx.lineWidth=0.5;ctx.stroke();}}});
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ═══════════ TYPING ═══════════
+(function(){
+  const words=['Software Engineer','UI/UX Designer','Data Scientist','Product Manager','Full Stack Dev','DevOps Engineer'];
+  let wi=0,ci=0,del=false;
+  const el=document.getElementById('typing-el');
+  function type(){const w=words[wi];if(!del){el.textContent=w.slice(0,++ci);if(ci===w.length){del=true;setTimeout(type,1500);return;}}else{el.textContent=w.slice(0,--ci);if(ci===0){del=false;wi=(wi+1)%words.length;}}setTimeout(type,del?50:80);}
+  type();
+})();
+
+// ═══════════ 3D CARD ═══════════
+document.addEventListener('mousemove',e=>{
+  const c=document.getElementById('floating-card');if(!c)return;
+  const r=c.getBoundingClientRect();
+  c.style.transform=`rotateX(${(e.clientY-r.top-r.height/2)/20}deg) rotateY(${-(e.clientX-r.left-r.width/2)/20}deg)`;
+});
+
+// ═══════════ STEPS ═══════════
+function buildTabs(){
+  document.getElementById('step-tabs').innerHTML=stepNames.map((n,i)=>`<button class="step-tab${i+1===currentStep?' active':i+1<currentStep?' done':''}" onclick="goStep(${i+1})">${i+1}.${n}</button>`).join('');
+}
+function goStep(n){
+  document.querySelectorAll('.step-content').forEach(s=>s.classList.remove('active'));
+  document.getElementById(`step-${n}`).classList.add('active');
+  currentStep=n;
+  const pct=Math.round((n/totalSteps)*100);
+  document.getElementById('progress-fill').style.width=pct+'%';
+  document.getElementById('step-label').textContent=`Step ${n} of ${totalSteps}`;
+  document.getElementById('pct-label').textContent=pct+'%';
+  buildTabs();saveLocal();
+}
+function nextStep(){if(currentStep<totalSteps)goStep(currentStep+1);}
+function prevStep(){if(currentStep>1)goStep(currentStep-1);}
+buildTabs();
+
+// ═══════════ PHOTO UPLOAD — FIXED ═══════════
+function handlePhoto(input){
+  const file=input.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    profilePhotoData=e.target.result;
+    // Update form preview
+    const prev=document.getElementById('photo-preview');
+    prev.innerHTML=`<img src="${profilePhotoData}" alt="photo">`;
+    // Update hero card
+    const heroCard=document.getElementById('hero-card-photo');
+    heroCard.innerHTML=`<img src="${profilePhotoData}" alt="photo" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
+    updatePreview();
+    showToast('Photo uploaded!','success');
+  };
+  reader.readAsDataURL(file);
+}
+
+// ═══════════ EXPERIENCE ═══════════
+function addExp(data={}){experiences.push({id:Date.now(),...data});renderExp();}
+function renderExp(){
+  const c=document.getElementById('exp-list');c.innerHTML='';
+  experiences.forEach((e,i)=>{
+    c.innerHTML+=`<div class="entry-card" id="exp-${e.id}">
+      <div class="entry-card-header"><strong>Experience ${i+1}</strong><button class="remove-btn" onclick="removeExp(${e.id})">🗑 Remove</button></div>
+      <div class="form-row">
+        <div class="form-group"><label>Company</label><input type="text" value="${e.company||''}" placeholder="Google Inc." oninput="experiences[${i}].company=this.value;updatePreview()"></div>
+        <div class="form-group"><label>Role</label><input type="text" value="${e.role||''}" placeholder="Senior Engineer" oninput="experiences[${i}].role=this.value;updatePreview()"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Start Date</label><input type="text" value="${e.start||''}" placeholder="Jan 2022" oninput="experiences[${i}].start=this.value;updatePreview()"></div>
+        <div class="form-group"><label>End Date</label><input type="text" value="${e.end||''}" placeholder="Present" oninput="experiences[${i}].end=this.value;updatePreview()"></div>
+      </div>
+      <div class="form-group"><label>Description</label><textarea oninput="experiences[${i}].desc=this.value;updatePreview()">${e.desc||''}</textarea></div>
+      <button class="ai-btn" onclick="improveExp(${i})">✨ Improve with AI</button>
+    </div>`;
+  });
+}
+function removeExp(id){experiences=experiences.filter(e=>e.id!==id);renderExp();updatePreview();}
+
+// ═══════════ EDUCATION ═══════════
+function addEdu(data={}){educations.push({id:Date.now(),...data});renderEdu();}
+function renderEdu(){
+  const c=document.getElementById('edu-list');c.innerHTML='';
+  educations.forEach((e,i)=>{
+    c.innerHTML+=`<div class="entry-card">
+      <div class="entry-card-header"><strong>Education ${i+1}</strong><button class="remove-btn" onclick="removeEdu(${e.id})">🗑 Remove</button></div>
+      <div class="form-row">
+        <div class="form-group"><label>Degree</label><input type="text" value="${e.degree||''}" placeholder="B.S. Computer Science" oninput="educations[${i}].degree=this.value;updatePreview()"></div>
+        <div class="form-group"><label>Institution</label><input type="text" value="${e.inst||''}" placeholder="MIT" oninput="educations[${i}].inst=this.value;updatePreview()"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Year</label><input type="text" value="${e.year||''}" placeholder="2020" oninput="educations[${i}].year=this.value;updatePreview()"></div>
+        <div class="form-group"><label>GPA</label><input type="text" value="${e.gpa||''}" placeholder="3.8/4.0" oninput="educations[${i}].gpa=this.value;updatePreview()"></div>
+      </div>
+    </div>`;
+  });
+}
+function removeEdu(id){educations=educations.filter(e=>e.id!==id);renderEdu();updatePreview();}
+
+// ═══════════ SKILLS ═══════════
+function addSkillKey(e){if(e.key==='Enter'){addSkill(document.getElementById('skill-input').value);document.getElementById('skill-input').value='';}}
+function addSkill(s){s=s.trim();if(!s||skills.includes(s))return;skills.push(s);renderSkills();updatePreview();}
+function removeSkill(s){skills=skills.filter(k=>k!==s);renderSkills();updatePreview();}
+function renderSkills(){
+  const c=document.getElementById('skills-container');c.innerHTML='';
+  skills.forEach(s=>{c.innerHTML+=`<span class="skill-tag" onclick="removeSkill('${s}')">${s} ✕</span>`;});
+}
+
+// ═══════════ PROJECTS ═══════════
+function addProj(data={}){projects.push({id:Date.now(),...data});renderProj();}
+function renderProj(){
+  const c=document.getElementById('proj-list');c.innerHTML='';
+  projects.forEach((p,i)=>{
+    c.innerHTML+=`<div class="entry-card" id="proj-${p.id}">
+      <div class="entry-card-header"><strong>Project ${i+1}</strong><button class="remove-btn" onclick="removeProj(${p.id})">🗑 Remove</button></div>
+      <div class="form-row">
+        <div class="form-group"><label>Project Name</label><input type="text" value="${p.name||''}" placeholder="AI Chatbot" oninput="projects[${i}].name=this.value;updatePreview()"></div>
+        <div class="form-group"><label>Tech Stack</label><input type="text" value="${p.tech||''}" placeholder="React, Node.js" oninput="projects[${i}].tech=this.value;updatePreview()"></div>
+      </div>
+      <div class="form-group"><label>Description</label><textarea oninput="projects[${i}].desc=this.value;updatePreview()">${p.desc||''}</textarea></div>
+      <div class="form-group"><label>Live URL</label><input type="url" value="${p.url||''}" placeholder="https://myproject.com" oninput="projects[${i}].url=this.value;updatePreview()"></div>
+      <button class="ai-btn" onclick="enhanceProj(${i})">✨ Enhance with AI</button>
+    </div>`;
+  });
+}
+function removeProj(id){projects=projects.filter(p=>p.id!==id);renderProj();updatePreview();}
+
+// ═══════════ CERTIFICATIONS ═══════════
+function addCert(data={}){certifications.push({id:Date.now(),...data});renderCert();}
+function renderCert(){
+  const c=document.getElementById('cert-list');c.innerHTML='';
+  certifications.forEach((cert,i)=>{
+    c.innerHTML+=`<div class="entry-card">
+      <div class="entry-card-header"><strong>Certification ${i+1}</strong><button class="remove-btn" onclick="removeCert(${cert.id})">🗑 Remove</button></div>
+      <div class="form-row">
+        <div class="form-group"><label>Certification Name</label><input type="text" value="${cert.name||''}" placeholder="AWS Solutions Architect" oninput="certifications[${i}].name=this.value;updatePreview()"></div>
+        <div class="form-group"><label>Issuer</label><input type="text" value="${cert.issuer||''}" placeholder="Amazon Web Services" oninput="certifications[${i}].issuer=this.value;updatePreview()"></div>
+      </div>
+      <div class="form-group"><label>Year</label><input type="text" value="${cert.year||''}" placeholder="2023" oninput="certifications[${i}].year=this.value;updatePreview()"></div>
+    </div>`;
+  });
+}
+function removeCert(id){certifications=certifications.filter(c=>c.id!==id);renderCert();updatePreview();}
+
+// ═══════════ LANGUAGES ═══════════
+function addLang(data={}){languages.push({id:Date.now(),...data});renderLang();}
+function renderLang(){
+  const c=document.getElementById('lang-list');c.innerHTML='';
+  languages.forEach((l,i)=>{
+    c.innerHTML+=`<div class="lang-entry">
+      <input type="text" value="${l.name||''}" placeholder="English" oninput="languages[${i}].name=this.value;updatePreview()">
+      <select oninput="languages[${i}].level=this.value;updatePreview()">
+        <option ${l.level==='Beginner'?'selected':''}>Beginner</option>
+        <option ${l.level==='Intermediate'?'selected':''}>Intermediate</option>
+        <option ${l.level==='Fluent'?'selected':''}>Fluent</option>
+        <option ${l.level==='Native'?'selected':''}>Native</option>
+      </select>
+      <button class="remove-btn" onclick="removeLang(${l.id})">🗑</button>
+    </div>`;
+  });
+}
+function removeLang(id){languages=languages.filter(l=>l.id!==id);renderLang();updatePreview();}
+
+// ═══════════ LIVE PREVIEW — PROFESSIONAL ═══════════
+function updatePreview(){
+  const name=document.getElementById('p-name').value;
+  const title=document.getElementById('p-title').value;
+  const noP=document.getElementById('no-preview');
+  const cont=document.getElementById('preview-content');
+  if(!name&&!title){noP.style.display='flex';cont.style.display='none';return;}
+  noP.style.display='none';cont.style.display='block';
+  cont.innerHTML=buildResumeHTML();
+  saveLocal();
+}
+
+function buildResumeHTML(){
+  const name=document.getElementById('p-name').value||'Your Name';
+  const title=document.getElementById('p-title').value||'Professional';
+  const email=document.getElementById('p-email').value||'';
+  const phone=document.getElementById('p-phone').value||'';
+  const location=document.getElementById('p-location').value||'';
+  const linkedin=document.getElementById('p-linkedin').value||'';
+  const github=document.getElementById('p-github').value||'';
+  const portfolio=document.getElementById('p-portfolio').value||'';
+  const summary=document.getElementById('p-summary').value||'';
+  const bg=resumeBgColor;
+  const initials=name.split(' ').map(n=>n[0]).join('').substring(0,2).toUpperCase();
+
+  // Photo
+  const photoHTML=profilePhotoData
+    ?`<img src="${profilePhotoData}" alt="photo" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`
+    :`<span style="font-size:20px;font-weight:800;">${initials}</span>`;
+
+  let html=`<div class="resume-doc">
+    <div class="resume-sidebar-layout">
+      <div class="resume-sidebar" style="background:${bg};">
+        <div class="rp-photo-wrap"><div class="rp-photo" style="background:${bg};">${photoHTML}</div></div>
+        <div class="rp-sidebar-name"><h1>${name}</h1><p>${title}</p></div>`;
+
+  // Sidebar contact
+  html+=`<div class="rp-sidebar-section"><div class="rp-sidebar-title">Contact</div>`;
+  if(email) html+=`<div class="rp-contact-item"><div class="rp-contact-icon">📧</div><span style="word-break:break-all;font-size:7pt;">${email}</span></div>`;
+  if(phone) html+=`<div class="rp-contact-item"><div class="rp-contact-icon">📞</div><span>${phone}</span></div>`;
+  if(location) html+=`<div class="rp-contact-item"><div class="rp-contact-icon">📍</div><span>${location}</span></div>`;
+  if(linkedin) html+=`<div class="rp-contact-item"><div class="rp-contact-icon">💼</div><span style="word-break:break-all;font-size:7pt;">${linkedin}</span></div>`;
+  if(github) html+=`<div class="rp-contact-item"><div class="rp-contact-icon">💻</div><span style="word-break:break-all;font-size:7pt;">${github}</span></div>`;
+  if(portfolio) html+=`<div class="rp-contact-item"><div class="rp-contact-icon">🌐</div><span style="word-break:break-all;font-size:7pt;">${portfolio}</span></div>`;
+  html+=`</div>`;
+
+  // Sidebar skills
+  if(skills.length){
+    html+=`<div class="rp-sidebar-section"><div class="rp-sidebar-title">Skills</div>`;
+    skills.forEach(s=>{
+      html+=`<div class="rp-sidebar-skill"><div class="rp-skill-name">${s}</div><div class="rp-skill-bar"><div class="rp-skill-fill" style="width:${70+Math.random()*30|0}%"></div></div></div>`;
+    });
+    html+=`</div>`;
+  }
+
+  // Sidebar languages
+  if(languages.length){
+    html+=`<div class="rp-sidebar-section"><div class="rp-sidebar-title">Languages</div>`;
+    languages.forEach(l=>{if(l.name) html+=`<div class="rp-lang-item"><span>${l.name}</span><span class="rp-lang-level">${l.level||''}</span></div>`;});
+    html+=`</div>`;
+  }
+
+  html+=`</div><div class="resume-main">`;
+
+  // Main header
+  html+=`<div class="rp-main-header"><div class="rp-main-name">${name}</div><div class="rp-main-title" style="color:${bg};">${title}</div></div>`;
+
+  // Summary
+  if(summary) html+=`<div class="rp-main-section"><div class="rp-main-section-title" style="color:${bg};">Professional Summary</div><p class="rp-summary-text">${summary}</p></div>`;
+
+  // Experience
+  if(experiences.length){
+    html+=`<div class="rp-main-section"><div class="rp-main-section-title" style="color:${bg};">Work Experience</div>`;
+    experiences.forEach(e=>{
+      if(e.company||e.role) html+=`<div class="rp-exp-item"><div class="rp-exp-header"><div class="rp-exp-role">${e.role||''}</div><div class="rp-exp-date">${e.start||''}${e.end?' – '+e.end:''}</div></div><div class="rp-exp-company" style="color:${bg};">${e.company||''}</div>${e.desc?`<div class="rp-exp-desc">${e.desc}</div>`:''}</div>`;
+    });
+    html+=`</div>`;
+  }
+
+  // Education
+  if(educations.length){
+    html+=`<div class="rp-main-section"><div class="rp-main-section-title" style="color:${bg};">Education</div>`;
+    educations.forEach(e=>{
+      if(e.degree||e.inst) html+=`<div class="rp-edu-item"><div class="rp-edu-degree">${e.degree||''}</div><div class="rp-edu-inst" style="color:${bg};">${e.inst||''}</div><div class="rp-edu-meta">${e.year||''}${e.gpa?' · GPA: '+e.gpa:''}</div></div>`;
+    });
+    html+=`</div>`;
+  }
+
+  // Projects
+  if(projects.length){
+    html+=`<div class="rp-main-section"><div class="rp-main-section-title" style="color:${bg};">Projects</div>`;
+    projects.forEach(p=>{
+      if(p.name) html+=`<div class="rp-proj-item"><div class="rp-proj-name">${p.name}${p.tech?`<span class="rp-proj-tech" style="background:${bg}20;color:${bg};">${p.tech}</span>`:''}</div>${p.desc?`<div class="rp-proj-desc">${p.desc}</div>`:''}</div>`;
+    });
+    html+=`</div>`;
+  }
+
+  // Certifications
+  if(certifications.length){
+    html+=`<div class="rp-main-section"><div class="rp-main-section-title" style="color:${bg};">Certifications</div>`;
+    certifications.forEach(c=>{
+      if(c.name) html+=`<div class="rp-cert-item" style="border-left-color:${bg};"><div><div class="rp-cert-name">${c.name}</div><div class="rp-cert-meta">${c.issuer||''}</div></div><div class="rp-cert-meta">${c.year||''}</div></div>`;
+    });
+    html+=`</div>`;
+  }
+
+  html+=`</div></div></div>`;
+  return html;
+}
+
+// ═══════════ API KEY MANAGEMENT ═══════════
+function getApiKey(){ 
+  const key=localStorage.getItem('rb_api_key')||'';
+  console.log('🔑 API Key check:',key?'✅ Key found ('+key.length+' chars)':'❌ No key found');
+  return key;
+}
+
+function openApiModal(){
+  document.getElementById('api-key-input').value=getApiKey();
+  document.getElementById('api-modal').classList.add('open');
+}
+function closeApiModal(){ document.getElementById('api-modal').classList.remove('open'); }
+function toggleApiVis(){
+  const inp=document.getElementById('api-key-input');
+  inp.type = inp.type==='password' ? 'text' : 'password';
+}
+function saveApiKey(){
+  const key=document.getElementById('api-key-input').value.trim();
+  if(!key){ showToast('Please enter a valid API key','error'); return; }
+  if(!key.startsWith('sk-ant-')){ showToast("That doesn't look like a valid Anthropic key (should start with sk-ant-)",'error'); return; }
+  localStorage.setItem('rb_api_key',key);
+  updateApiKeyBtn();
+  closeApiModal();
+  showToast('API key saved! AI features are now active.','success');
+}
+function clearApiKey(){
+  localStorage.removeItem('rb_api_key');
+  document.getElementById('api-key-input').value='';
+  updateApiKeyBtn();
+  showToast('API key cleared','info');
+}
+function updateApiKeyBtn(){
+  const btn=document.getElementById('api-key-btn');
+  const status=document.getElementById('api-key-status');
+  if(getApiKey()){
+    status.textContent='API Key Set';
+    btn.style.background='rgba(16,185,129,0.15)';
+    btn.style.borderColor='rgba(16,185,129,0.4)';
+    btn.style.color='#10b981';
+  } else {
+    status.textContent='Set API Key';
+    btn.style.background='rgba(99,102,241,0.15)';
+    btn.style.borderColor='var(--card-border)';
+    btn.style.color='var(--accent)';
+  }
+}
+
+// ═══════════ AI FUNCTIONS ═══════════
+async function callClaude(prompt,btnEl){
+  const apiKey=getApiKey();
+  if(!apiKey){
+    showToast('Please set your Anthropic API key first (top-right button)','error');
+    openApiModal();
+    return null;
+  }
+  const orig=btnEl.innerHTML;
+  btnEl.innerHTML='<span class="spinner"></span> Generating...';
+  btnEl.disabled=true;
+  try{
+    console.log('🤖 Calling Claude API...',{model:'claude-sonnet-4-6',maxTokens:1000});
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json',
+        'x-api-key':apiKey,
+        'anthropic-version':'2023-06-01'
+      },
+      body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:1000,messages:[{role:'user',content:prompt}]})
+    });
+    console.log('📡 API Response status:',res.status,res.statusText);
+    if(!res.ok){
+      const errData=await res.json();
+      console.error('❌ API Error:',errData);
+      btnEl.innerHTML=orig;btnEl.disabled=false;
+      const msg=errData.error?.message||'API request failed';
+      showToast('API Error: '+msg,'error');
+      return null;
+    }
+    const data=await res.json();
+    console.log('✅ API Success:',data);
+    btnEl.innerHTML=orig;btnEl.disabled=false;
+    if(data.content&&data.content[0]&&data.content[0].text)return data.content[0].text;
+    showToast('Unexpected response format','error');
+    return null;
+  }catch(e){
+    console.error('💥 Network/Fetch Error:',e);
+    btnEl.innerHTML=orig;btnEl.disabled=false;
+    showToast('Network error: '+e.message+'. Check browser console.','error');
+    return null;
+  }
+}
+
+async function generateSummary(){
+  const name=document.getElementById('p-name').value||'a professional';
+  const title=document.getElementById('p-title').value||'professional';
+  const result=await callClaude(`Write a powerful 2-3 sentence professional resume summary for ${name}, a ${title}. Make it results-focused, ATS-friendly, and compelling. Return only the summary text.`,document.getElementById('ai-summary-btn'));
+  if(result){document.getElementById('p-summary').value=result;updatePreview();showToast('Summary generated!','success');}
+}
+
+async function improveExp(idx){
+  const exp=experiences[idx];if(!exp)return;
+  const btn=document.querySelector(`#exp-${exp.id} .ai-btn`);
+  const desc=exp.desc||`Worked at ${exp.company||'company'} as ${exp.role||'professional'}`;
+  const result=await callClaude(`Rewrite this work experience description using strong action verbs and quantifiable achievements. Role: ${exp.role||'Professional'} at ${exp.company||'Company'}. Original: "${desc}". Return only the improved description.`,btn);
+  if(result){experiences[idx].desc=result;renderExp();updatePreview();showToast('Description improved!','success');}
+}
+
+async function suggestSkills(){
+  const title=document.getElementById('p-title').value||'Software Engineer';
+  const result=await callClaude(`List exactly 10 highly relevant technical and soft skills for a ${title}. Return only a comma-separated list of skill names, nothing else.`,document.getElementById('ai-skills-btn'));
+  if(result){result.split(',').map(s=>s.trim()).filter(Boolean).forEach(s=>addSkill(s));showToast('Skills suggested!','success');}
+}
+
+async function enhanceProj(idx){
+  const proj=projects[idx];if(!proj)return;
+  const btn=document.querySelectorAll('#proj-list .ai-btn')[idx];
+  const result=await callClaude(`Rewrite this project description to be more impactful. Project: ${proj.name||'Project'}. Tech: ${proj.tech||'various technologies'}. Original: "${proj.desc||'A software project'}". Return only the enhanced description, 2-3 sentences.`,btn);
+  if(result){projects[idx].desc=result;renderProj();updatePreview();showToast('Project enhanced!','success');}
+}
+
+// ═══════════ DOWNLOAD PDF — FIXED ═══════════
+function downloadPDF(){
+  const cont=document.getElementById('preview-content');
+  if(!cont||cont.style.display==='none'){showToast('Fill in your resume first!','error');return;}
+  const resumeDoc=cont.querySelector('.resume-doc');
+  if(!resumeDoc){showToast('Fill in your resume first!','error');return;}
+
+  // Grab all styles from the page
+  const allStyles=Array.from(document.styleSheets).map(ss=>{
+    try{return Array.from(ss.cssRules).map(r=>r.cssText).join('\n');}catch(e){return '';}
+  }).join('\n');
+
+  // Build a clean standalone HTML for printing
+  const printHTML=`<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@page{margin:10mm;size:A4;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+${allStyles}
+.resume-sidebar-layout{display:grid;grid-template-columns:200px 1fr;min-height:297mm;}
+@media(max-width:600px){
+  button,input,textarea,select{min-height:44px;font-size:16px;padding:10px 12px;}
+  .theme-btn{width:24px;height:24px;}
+  .fc-avatar,.photo-preview{width:48px;height:48px;}
+  nav{height:auto;flex-wrap:wrap;gap:8px;}
+  .nav-links{gap:10px;font-size:9px;}
+  .api-btn{padding:8px 12px;font-size:8px;}
+  section{padding:2.5rem 1rem;}
+}
+@media(max-width:400px){
+  .hero-title{font-size:clamp(1.6rem,3vw,2.2rem);}
+  .hero-btns{gap:8px;}
+  .step-tabs{gap:4px;}
+  .step-tab{padding:4px 6px;font-size:6px;}
+  .tpl-nm{font-size:9px;}
+  .feat-title{font-size:11px;}
+}
+</style>
+</head>
+<body>${resumeDoc.outerHTML}<script>
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('./sw.js').then(r=>{
+    console.log('✅ Service Worker registered successfully');
+  }).catch(e=>{
+    console.log('ℹ️ Service Worker not available (offline may not work):',e.message);
+  });
+}
+</script>
+</body>
+</html>`;
+
+  // Open a new window, write, print, close
+  const pw=window.open('','_blank','width=900,height=700');
+  if(!pw){showToast('Popup blocked! Allow popups for this site and try again.','error');return;}
+  pw.document.open();
+  pw.document.write(printHTML);
+  pw.document.close();
+  pw.focus();
+  showToast('Print dialog opening — choose "Save as PDF"','info');
+  setTimeout(()=>{
+    pw.print();
+    setTimeout(()=>pw.close(),1000);
+  },800);
+}
+
+function copyText(){
+  const name=document.getElementById('p-name').value;
+  if(!name){showToast('Fill in your resume first!','error');return;}
+  let text=`${name}\n${document.getElementById('p-title').value}\n${document.getElementById('p-email').value} | ${document.getElementById('p-phone').value}\n\n`;
+  const summary=document.getElementById('p-summary').value;
+  if(summary) text+=`SUMMARY\n${summary}\n\n`;
+  if(experiences.length){text+='EXPERIENCE\n';experiences.forEach(e=>{text+=`${e.role||''} at ${e.company||''} (${e.start||''} - ${e.end||''})\n${e.desc||''}\n\n`;});}
+  if(skills.length) text+=`SKILLS\n${skills.join(', ')}\n\n`;
+  navigator.clipboard.writeText(text).then(()=>showToast('Copied to clipboard!','success')).catch(()=>showToast('Copy failed','error'));
+}
+
+function shareLink(){
+  const name=document.getElementById('p-name').value||'Resume';
+  const url=`https://resume-builder.app/r/${btoa(name).replace(/=/g,'').substring(0,10)}`;
+  navigator.clipboard.writeText(url).then(()=>showToast('Share link copied!','info')).catch(()=>showToast('Could not copy link','error'));
+}
+
+// ═══════════ TEMPLATES ═══════════
+function selectTemplate(n){
+  selectedTemplate=n;
+  document.querySelectorAll('.template-card').forEach((c,i)=>c.classList.toggle('selected',i===n));
+  updatePreview();showToast('Template selected!','success');
+}
+function openPreviewModal(n){
+  const names=['Executive Pro','Creative Minimal','Tech Modern','Classic Elegant','Bold Impact','Clean Startup'];
+  document.getElementById('modal-title').textContent=names[n]+' — Preview';
+  const content=buildResumeHTML();
+  document.getElementById('modal-body').innerHTML=`<div id="resume-preview" style="border-radius:10px;overflow:hidden;">${content||'<p style="color:#64748b;text-align:center;padding:2rem;">Fill in your resume details first.</p>'}</div>`;
+  document.getElementById('preview-modal').classList.add('open');
+}
+function closeModal(){document.getElementById('preview-modal').classList.remove('open');}
+
+// ═══════════ ATS ═══════════
+function runATS(){
+  const name=document.getElementById('p-name').value;
+  if(!name){showToast('Fill in your resume to check ATS score!','error');return;}
+  const summary=document.getElementById('p-summary').value;
+  let score=0;const details=[];
+  const checks=[
+    {label:'Full Name',val:!!name,pts:10},
+    {label:'Job Title',val:!!document.getElementById('p-title').value,pts:5},
+    {label:'Email',val:!!document.getElementById('p-email').value,pts:5},
+    {label:'Phone',val:!!document.getElementById('p-phone').value,pts:5},
+    {label:'Summary (50+ chars)',val:summary.length>50,pts:15,partial:summary.length>0?8:0},
+    {label:'Experience entries',val:experiences.length>=2,pts:20,partial:experiences.length*8},
+    {label:'Education',val:educations.length>0,pts:10,partial:educations.length*5},
+    {label:'Skills (5+)',val:skills.length>=5,pts:15,partial:Math.min(skills.length*2,15)},
+    {label:'Projects',val:projects.length>0,pts:10,partial:Math.min(projects.length*3,10)},
+    {label:'Certifications',val:certifications.length>0,pts:5,partial:Math.min(certifications.length*2,5)},
+  ];
+  checks.forEach(c=>{
+    const s=c.val?c.pts:(c.partial!==undefined?c.partial:0);
+    score+=s;details.push({label:c.label,score:s,max:c.pts});
+  });
+  const color=score>=80?'#10b981':score>=60?'#f59e0b':'#ef4444';
+  const label=score>=80?'Excellent 🎉':score>=60?'Good 👍':'Needs Work ⚠️';
+  const el=document.getElementById('ats-result');
+  el.style.display='block';
+  el.innerHTML=`<div class="ats-score-ring"><div class="ats-score-num" style="color:${color}">${score}<span style="font-size:1rem">/100</span></div><div style="font-size:0.8rem;color:${color};font-weight:600;">${label}</div></div><div class="ats-score-bar"><div class="ats-score-fill" style="width:${score}%;background:${color}"></div></div><div class="ats-details">${details.map(d=>`<div class="ats-item"><span>${d.label}</span><span style="color:${d.score===d.max?'#10b981':'#94a3b8'}">${d.score}/${d.max}</span></div>`).join('')}</div>`;
+  showToast(`ATS Score: ${score}/100 — ${label}`,'info');
+}
+
+// ═══════════ STATS ═══════════
+function animateStats(){
+  [{el:'stat-0',target:500000,fn:v=>Math.round(v/1000)+'K+'},{el:'stat-1',target:98,fn:v=>v+'%'},{el:'stat-2',target:6,fn:v=>v+''},{el:'stat-3',target:49,fn:v=>(v/10).toFixed(1)+'★'}].forEach(s=>{
+    const el=document.getElementById(s.el);let cur=0;const step=s.target/60;
+    const iv=setInterval(()=>{cur=Math.min(cur+step,s.target);el.textContent=s.fn(Math.round(cur));if(cur>=s.target)clearInterval(iv);},20);
+  });
+}
+new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){animateStats();} });},{threshold:0.3}).observe(document.getElementById('stats'));
+
+// ═══════════ TESTIMONIALS ═══════════
+function goSlide(n){currentSlide=n;document.getElementById('testi-slider').style.transform=`translateX(-${n*100}%)`;document.querySelectorAll('.testi-dot').forEach((d,i)=>d.classList.toggle('active',i===n));}
+setInterval(()=>goSlide((currentSlide+1)%3),4200);
+
+// ═══════════ TOAST ═══════════
+function showToast(msg,type='info'){
+  const c=document.getElementById('toast-container');
+  const t=document.createElement('div');t.className=`toast ${type}`;
+  t.innerHTML=`<span>${{success:'✅',error:'❌',info:'ℹ️'}[type]}</span>${msg}`;
+  c.appendChild(t);
+  setTimeout(()=>{t.style.animation='slideOut 0.3s forwards';setTimeout(()=>t.remove(),300);},3000);
+}
+
+// ═══════════ LOCAL STORAGE ═══════════
+function saveLocal(){
+  try{localStorage.setItem('rb_data',JSON.stringify({name:document.getElementById('p-name').value,title:document.getElementById('p-title').value,email:document.getElementById('p-email').value,phone:document.getElementById('p-phone').value,location:document.getElementById('p-location').value,linkedin:document.getElementById('p-linkedin').value,github:document.getElementById('p-github').value,portfolio:document.getElementById('p-portfolio').value,summary:document.getElementById('p-summary').value,skills,experiences,educations,projects,certifications,languages,resumeBgColor,profilePhotoData}));}catch(e){}
+}
+function loadLocal(){
+  try{
+    const d=JSON.parse(localStorage.getItem('rb_data'));if(!d)return;
+    ['name','title','email','phone','location','linkedin','github','portfolio','summary'].forEach(k=>{if(d[k])document.getElementById('p-'+k).value=d[k];});
+    if(d.skills){skills=d.skills;renderSkills();}
+    if(d.experiences){experiences=d.experiences;renderExp();}
+    if(d.educations){educations=d.educations;renderEdu();}
+    if(d.projects){projects=d.projects;renderProj();}
+    if(d.certifications){certifications=d.certifications;renderCert();}
+    if(d.languages){languages=d.languages;renderLang();}
+    if(d.resumeBgColor){resumeBgColor=d.resumeBgColor;document.getElementById('resume-bg-picker').value=d.resumeBgColor;}
+    if(d.profilePhotoData){
+      profilePhotoData=d.profilePhotoData;
+      document.getElementById('photo-preview').innerHTML=`<img src="${profilePhotoData}" alt="photo">`;
+      document.getElementById('hero-card-photo').innerHTML=`<img src="${profilePhotoData}" alt="photo" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
+    }
+    updatePreview();
+    if(d.name)showToast('Previous resume loaded!','success');
+  }catch(e){}
+}
+
+// Feature card tilt
+document.querySelectorAll('.feature-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{const r=card.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5;const y=(e.clientY-r.top)/r.height-.5;card.style.transform=`translateY(-5px) rotateX(${-y*12}deg) rotateY(${x*12}deg)`;});
+  card.addEventListener('mouseleave',()=>{card.style.transform='';});
+});
+
+loadLocal();
+updateApiKeyBtn();
+</script>
+<script>
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('./sw.js').then(r=>{
+    console.log('✅ Service Worker registered successfully');
+  }).catch(e=>{
+    console.log('ℹ️ Service Worker not available (offline may not work):',e.message);
+  });
+}
+</script>
+</body>
+</html>
